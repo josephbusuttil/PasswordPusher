@@ -335,3 +335,17 @@ This project is licensed under the terms of the `Apache License 2.0` license. Se
   howpublished = {\url{https://github.com/pglombardo/PasswordPusher}}
 }
 ```
+
+
+### Instance encryption key
+
+Set `PWPUSH_MASTER_KEY` to a 64-character hexadecimal key supplied by the instance's
+secret store before starting Rails. Startup now refuses a missing or malformed key;
+there is no shared fallback. Generate a unique key for a new instance with
+`ruby -rsecurerandom -e 'puts SecureRandom.hex(32)'` and store it outside Git.
+
+For an existing instance, first identify and securely retain its current encryption
+key. Changing that key makes existing pushes unreadable. Instances that used the
+former public fallback need a separately reviewed data/key migration before this
+startup change is deployed; this source cleanup does not rotate a live key.
+The test helper generates an ephemeral key for each test process.

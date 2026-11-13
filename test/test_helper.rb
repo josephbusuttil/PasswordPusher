@@ -1,3 +1,5 @@
+require 'securerandom'
+ENV['PWPUSH_MASTER_KEY'] ||= SecureRandom.hex(32)
 ENV['RAILS_ENV'] = 'test'
 require File.expand_path('../config/environment', __dir__)
 require 'rails/test_help'

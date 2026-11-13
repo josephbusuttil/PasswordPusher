@@ -57,7 +57,7 @@ Password Pusher encrypts sensitive data in the database. This requires a randoml
 
 To set a custom encryption key for your application, set the environment variable `PWPUSH_MASTER_KEY`:
 
-    PWPUSH_MASTER_KEY=0c110f7f9d93d2122f36debf8a24bf835f33f248681714776b336849b801f693
+`PWPUSH_MASTER_KEY` must contain the existing instance key, supplied from its secret store.
 
 ## Generate a New Encryption Key
 
@@ -71,9 +71,9 @@ Lockbox.generate_key
 
 Notes:
 
-* If an encryption key isn't provided, a default key will be used.
-* The best security for private instances of Password Pusher is to use your own custom encryption key although it is not required.
-* The risk in using the default key is lessened if you keep your instance secure and your push expirations short. e.g. 1 day/1 view versus 100 days/100 views.
+* Startup refuses a missing or malformed key; no shared fallback is used.
+* Provision a unique key for a new instance. Retain the existing key for an upgrade.
+* An instance that used the former public fallback requires a reviewed data/key migration before deploying this change.
 * Once a push expires, all encrypted data is deleted.
 * Changing an encryption key where old pushes already exist will make those older pushes unreadable. In other words, the payloads will be garbled. New pushes going forward will work fine.
 
